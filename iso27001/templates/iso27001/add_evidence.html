@@ -1,0 +1,91 @@
+{% extends 'iso27001/base.html' %}
+
+{% block title %}Add Evidence - {{ control.control_id }}{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Dashboard</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'catalog' %}">Catalog</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'control_detail' control.id %}">{{ control.control_id }}</a></li>
+        <li class="breadcrumb-item active">Add Evidence</li>
+    </ol>
+</nav>
+
+<div class="card">
+    <div class="card-header">
+        <h3>Add Evidence for {{ control.control_id }} - {{ control.title }}</h3>
+    </div>
+    <div class="card-body">
+        {% if control.guidance %}
+        <div class="alert alert-info">
+            <h6>💡 Guidance:</h6>
+            <p class="mb-0">{{ control.guidance }}</p>
+        </div>
+        {% endif %}
+        
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label class="form-label">Evidence Type *</label>
+                {{ form.evidence_type }}
+                {% if form.evidence_type.errors %}
+                <div class="text-danger">{{ form.evidence_type.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Title *</label>
+                {{ form.title }}
+                {% if form.title.errors %}
+                <div class="text-danger">{{ form.title.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                {{ form.description }}
+                {% if form.description.errors %}
+                <div class="text-danger">{{ form.description.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">File (for Documents/Screenshots)</label>
+                {{ form.file }}
+                {% if form.file.errors %}
+                <div class="text-danger">{{ form.file.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Link/URL</label>
+                {{ form.link }}
+                {% if form.link.errors %}
+                <div class="text-danger">{{ form.link.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Text Content (for Config/Attestation)</label>
+                {{ form.text_content }}
+                {% if form.text_content.errors %}
+                <div class="text-danger">{{ form.text_content.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Upload Date</label>
+                {{ form.upload_date }}
+                {% if form.upload_date.errors %}
+                <div class="text-danger">{{ form.upload_date.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <button type="submit" class="btn btn-success">Save Evidence</button>
+            <a href="{% url 'control_detail' control.id %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
