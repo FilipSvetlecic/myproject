@@ -37,10 +37,6 @@ Cilj ovog projekta je razviti web aplikaciju koja omogućuje organizacijama digi
   - **Zelena (Green)** – validno
   - **Žuta (Amber)** – uskoro ističe
   - **Crvena (Red)** – isteklo ili nedostaje
-- Zadane frekvencije ažuriranja dokaza:
-  - Treninzi – 12 mjeseci
-  - Revizija pristupa – 90 dana
-  - Firewall pravila – 6 mjeseci
 
 ### 2.5 Generiranje auditor-ready paketa
 - Mogućnost selektiranja klauzula i kontrola za izvoz
@@ -51,10 +47,10 @@ Cilj ovog projekta je razviti web aplikaciju koja omogućuje organizacijama digi
 
 ## 3. Tehnička arhitektura
 
-- **Frontend**: React.js / Vue.js ili sličan SPA framework
-- **Backend**: Node.js / Django / Flask
-- **Baza podataka**: PostgreSQL / SQLite
-- **Pohrana dokumenata**: lokalno ili cloud storage (npr. AWS S3)
+- **Frontend**: Bootstrap / Django Template Language
+- **Backend**: Django
+- **Baza podataka**: SQLite3
+- **Pohrana dokumenata**: lokalno 
 - **Autentikacija i autorizacija**: jednostavni korisnički računi za testiranje
 
 ## 4. Koraci razvoja
