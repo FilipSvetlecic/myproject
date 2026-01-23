@@ -1,0 +1,59 @@
+{% extends 'iso27001/base.html' %}
+
+{% block title %}Export Audit Package - ISO 27001:2022{% endblock %}
+
+{% block content %}
+<h1>Export Audit Package</h1>
+
+<div class="card">
+    <div class="card-header">
+        <h5>Select Controls to Include</h5>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <button type="button" class="btn btn-sm btn-secondary" onclick="selectAll()">Select All</button>
+                <button type="button" class="btn btn-sm btn-secondary" onclick="deselectAll()">Deselect All</button>
+                <button type="button" class="btn btn-sm btn-info" onclick="selectGreen()">Select Green Only</button>
+            </div>
+            
+            <div class="row">
+                {% for control in controls %}
+                <div class="col-md-6 mb-2">
+                    <div class="form-check status-{{ control.get_status }} p-2">
+                        <input class="form-check-input control-checkbox" type="checkbox" name="controls" value="{{ control.id }}" id="control{{ control.id }}">
+                        <label class="form-check-label" for="control{{ control.id }}">
+                            <strong>{{ control.control_id }}</strong> - {{ control.title|truncatewords:8 }}
+                            <span class="badge badge-{{ control.get_status }}">{{ control.get_status }}</span>
+                            <small class="text-muted">({{ control.evidence_set.count }} evidence)</small>
+                        </label>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success btn-lg">Generate Audit Package (ZIP)</button>
+                <a href="{% url 'dashboard' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function selectAll() {
+    document.querySelectorAll('.control-checkbox').forEach(cb => cb.checked = true);
+}
+
+function deselectAll() {
+    document.querySelectorAll('.control-checkbox').forEach(cb => cb.checked = false);
+}
+
+function selectGreen() {
+    deselectAll();
+    document.querySelectorAll('.status-GREEN .control-checkbox').forEach(cb => cb.checked = true);
+}
+</script>
+{% endblock %}
